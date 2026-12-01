@@ -1,0 +1,7 @@
+# Runtime-generated user settings
+memory-monitor.json
+
+# Local artifacts
+*.zip
+*.log
+*.lnk

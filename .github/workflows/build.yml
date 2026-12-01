@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  self-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax parse check
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\WindowsMemoryMonitor.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_ }; throw "PowerShell syntax errors: $($errors.Count)" }
+          Write-Host "PARSE-OK"
+      - name: Headless diagnostics self-test
+        shell: pwsh
+        run: |
+          $json = powershell -NoProfile -ExecutionPolicy Bypass -Sta -File .\WindowsMemoryMonitor.ps1 -Diagnostics
+          Write-Host "diagnostics: $json"
+          if ($LASTEXITCODE -ne 0) { throw "diagnostics exit code $LASTEXITCODE" }
+          $data = $json | ConvertFrom-Json
+          if ($data.TotalMb -le 0 -or $data.UsedPercent -lt 0) { throw "diagnostics returned invalid data" }
+          Write-Host "SELF-TEST-OK"
