@@ -1,6 +1,6 @@
 # 内存管家 · Windows 内存监控与安全清理
 
-![CI](https://github.com/Qcore-studio/memory-monitor/actions/workflows/build.yml/badge.svg)
+![CI](https://github.com/Qcore-byte/memory-monitor/actions/workflows/build.yml/badge.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -10,7 +10,7 @@
 
 ## 0. 快速开始（3 步）
 
-1. 到 [Releases](https://github.com/Qcore-studio/memory-monitor/releases) 下载 `MemoryMonitor-v1.5-win.zip`，解压到任意目录（如 `D:\MemoryMonitor`）。
+1. 到 [Releases](https://github.com/Qcore-byte/memory-monitor/releases) 下载 `MemoryMonitor-v1.5-win.zip`，解压到任意目录（如 `D:\MemoryMonitor`）。
 2. 双击 `start-memory-monitor.vbs` —— 主界面直接弹出，不会出现黑色脚本窗口。
 3. 想放在桌面用，再双击一次 `一键创建桌面快捷方式.vbs`，桌面会出现「内存管家」图标，以后直接双击它即可。
 
@@ -91,7 +91,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Sta -File .\WindowsMemoryMonitor.
 ## 6. 从源码运行（无需构建）
 
 ```
-git clone https://github.com/Qcore-studio/memory-monitor.git
+git clone https://github.com/Qcore-byte/memory-monitor.git
 cd memory-monitor
 双击 start-memory-monitor.vbs
 ```
